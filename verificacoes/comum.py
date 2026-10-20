@@ -1,0 +1,157 @@
+# -*- coding: utf-8 -*-
+"""Peças comuns às verificações (só biblioteca padrão do Python 3)."""
+import base64
+import os
+import re
+import sys
+import unicodedata
+import zlib
+from urllib.parse import unquote
+from xml.etree import ElementTree
+
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+# Cores só quando a saída é um terminal (no Windows antigo, ou num arquivo, sem cor).
+if sys.stdout.isatty() and os.environ.get("NO_COLOR") is None:
+    VERDE, AMARELO, VERMELHO, NEGRITO, FIM = "\033[92m", "\033[93m", "\033[91m", "\033[1m", "\033[0m"
+else:
+    VERDE = AMARELO = VERMELHO = NEGRITO = FIM = ""
+
+# Saída em UTF-8 mesmo em consoles que não usam UTF-8 por padrão.
+try:
+    sys.stdout.reconfigure(encoding="utf-8")
+except (AttributeError, ValueError):
+    pass
+
+# --------------------------------------------------------------------------
+# O manifesto dos templates: o que cada um vira na pasta da equipe e em qual
+# entrega ele é exigido. scripts/nova_equipe.py copia a partir daqui, e as
+# verificações conferem a partir daqui.
+# --------------------------------------------------------------------------
+TEMPLATES = [
+    # (template, destino na pasta da equipe, entrega: "1", "2" ou "banca")
+    ("templates/equipe_README.md", "README.md", "1"),
+    ("templates/diagramas/event_storming.drawio", "lab1/event_storming.drawio", "1"),
+    ("templates/glossario.md", "lab1/glossario.md", "1"),
+    ("templates/mapa_contextos.md", "lab1/mapa_contextos.md", "1"),
+    ("templates/diagramas/mapa_contextos.drawio", "lab1/mapa_contextos.drawio", "1"),
+    ("templates/questoes_decisoes.md", "lab1/questoes_decisoes.md", "1"),
+    ("templates/checklist_revisao_lab1.md", "lab1/revisao_cruzada.md", "1"),
+    ("templates/adr.md", "adr/ADR-001-fronteiras-dos-contextos.md", "1"),
+    ("templates/requisitos.md", "lab2/requisitos.md", "2"),
+    ("templates/diagramas/c4_contexto.drawio", "lab2/c4_contexto.drawio", "2"),
+    ("templates/diagramas/c4_containers.drawio", "lab2/c4_containers.drawio", "2"),
+    ("templates/diagramas/c4_componentes.drawio", "lab2/c4_componentes.drawio", "2"),
+    ("templates/sequencias.md", "lab2/sequencias.md", "2"),
+    ("templates/perguntas_arquitetura.md", "lab2/perguntas_arquitetura.md", "2"),
+    ("templates/tradeoffs.md", "lab2/tradeoffs.md", "2"),
+    ("templates/checklist_revisao_lab2.md", "lab2/revisao_cruzada.md", "2"),
+    ("templates/apresentacao.md", "banca/apresentacao.md", "banca"),
+]
+
+# Templates de consulta: ficam em templates/ mas não são copiados para a equipe.
+TEMPLATES_CONSULTA = ["templates/checklist_revisao_adr.md"]
+
+# Diagramas opcionais: se a equipe não mexeu, não há o que exportar.
+DIAGRAMAS_OPCIONAIS = ["lab1/mapa_contextos.drawio"]
+
+EXPORTACOES = (".png", ".svg", ".pdf", ".jpg", ".jpeg")
+MARCA = "(preencha)"
+MINIMO_ADRS = {"1": 1, "2": 3, "banca": 3}
+
+
+def ler(caminho):
+    with open(caminho if os.path.isabs(caminho) else os.path.join(RAIZ, caminho), encoding="utf-8") as fh:
+        return fh.read()
+
+
+def rel(caminho):
+    return os.path.relpath(caminho, RAIZ)
+
+
+def arquivos(extensao):
+    """Arquivos do repositório com a extensão, fora de pastas ocultas e das pastas
+    das equipes (entregas/<equipe>/); o entregas/README.md entra."""
+    for pasta, subpastas, nomes in os.walk(RAIZ):
+        dentro_de_entregas = os.path.basename(pasta) == "entregas"
+        subpastas[:] = sorted(s for s in subpastas if not s.startswith(".") and s != "__pycache__"
+                              and not dentro_de_entregas)
+        for n in sorted(nomes):
+            if n.endswith(extensao):
+                yield rel(os.path.join(pasta, n))
+
+
+def ancora(titulo):
+    """A âncora que o GitHub gera para um título."""
+    t = re.sub(r"[`*_]", "", titulo).strip().lower()
+    t = "".join(c for c in t if c.isalnum() or c in " -" or unicodedata.category(c).startswith("L"))
+    return t.replace(" ", "-")
+
+
+def sem_codigo(texto):
+    return re.sub(r"```.*?```", "", texto, flags=re.S)
+
+
+def ancoras_de(md):
+    return {ancora(t) for t in re.findall(r"^#+\s+(.*)$", sem_codigo(ler(md)), re.M)}
+
+
+# --------------------------------------------------------------- draw.io
+def abrir_drawio(caminho):
+    """Lê um .drawio e devolve [(nome_da_pagina, n_elementos, textos)].
+
+    Aceita os dois formatos que o draw.io grava: XML aberto e página
+    comprimida (base64 + deflate). Levanta ValueError se não abrir."""
+    try:
+        raiz = ElementTree.fromstring(ler(caminho))
+    except ElementTree.ParseError as erro:
+        raise ValueError("XML inválido (%s)" % erro)
+    if raiz.tag != "mxfile":
+        raise ValueError("não é um arquivo do draw.io (falta <mxfile>)")
+    paginas = []
+    for d in raiz.findall("diagram"):
+        modelo = d.find("mxGraphModel")
+        if modelo is None:
+            dado = (d.text or "").strip()
+            if not dado:
+                raise ValueError("página %r vazia" % d.get("name"))
+            try:
+                xml = unquote(zlib.decompress(base64.b64decode(dado), -15).decode("utf-8"))
+                modelo = ElementTree.fromstring(xml)
+            except Exception as erro:  # noqa: BLE001 - qualquer falha = não abre
+                raise ValueError("página %r comprimida ilegível (%s)" % (d.get("name"), erro))
+        celulas = modelo.findall(".//mxCell")
+        textos = [c.get("value") or "" for c in celulas]
+        n = sum(1 for c in celulas if c.get("vertex") == "1" or c.get("edge") == "1")
+        paginas.append((d.get("name") or "?", n, textos))
+    if not paginas:
+        raise ValueError("nenhuma página")
+    return paginas
+
+
+def exportacao_de(caminho_drawio):
+    base = os.path.splitext(caminho_drawio)[0]
+    for ext in EXPORTACOES:
+        if os.path.exists(base + ext):
+            return base + ext
+    return None
+
+
+class Relatorio:
+    def __init__(self):
+        self.ok = self.avisos = self.erros = 0
+
+    def bom(self, msg):
+        self.ok += 1
+        print("  %s✅%s %s" % (VERDE, FIM, msg))
+
+    def aviso(self, msg):
+        self.avisos += 1
+        print("  %s⚠️ %s %s" % (AMARELO, FIM, msg))
+
+    def erro(self, msg):
+        self.erros += 1
+        print("  %s❌%s %s" % (VERMELHO, FIM, msg))
+
+    def titulo(self, msg):
+        print("\n%s%s%s" % (NEGRITO, msg, FIM))

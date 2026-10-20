@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.log
+.DS_Store
+# as entregas das equipes nao vao para o git por padrao (entregue com git add -f, ver entregas/README.md)
+entregas/*
+!entregas/README.md
+# copias de backup que o draw.io desktop pode criar
+*.drawio.bkp
+*.drawio.dtmp
