@@ -12,7 +12,7 @@ faz perguntas individuais a todos.
 > ```bash
 > git fetch turma
 > git checkout b6/<equipe>     # o branch da sua equipe
-> git pull turma b6/<equipe>
+> git pull --no-rebase --no-edit turma b6/<equipe>
 > ```
 >
 > (O nome do remoto e do branch estão em [como entregar](../entregas/README.md#como-entregar-pelo-git).)

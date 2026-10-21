@@ -128,13 +128,17 @@ que fez. Para enviar, sempre nesta ordem:
 git add -f entregas/equipe-1/
 git status --short
 git commit -m "Lab 1: glossário"
-git pull turma b6/equipe-1
+git pull --no-rebase --no-edit turma b6/equipe-1
 git push turma b6/equipe-1
 ```
 
 O `git pull` traz e junta o que as outras pessoas já enviaram; o `git push`
-envia o seu. Antes de começar a editar de novo, `git pull turma b6/equipe-1`
-traz a versão mais nova. O `git status --short` lista o que vai no commit:
+envia o seu. Antes de começar a editar de novo, o mesmo
+`git pull --no-rebase --no-edit turma b6/equipe-1` traz a versão mais nova.
+O `--no-rebase` diz ao git para **juntar** os dois históricos (sem ele, o
+git pergunta como juntar e para com `fatal: Need to specify how to
+reconcile divergent branches`); o `--no-edit` evita que ele abra um editor
+de texto para a mensagem da junção. O `git status --short` lista o que vai no commit:
 confira que são só arquivos da pasta da equipe. Na primeira vez, abra o **pull request** do
 branch no GitHub Enterprise; nas próximas, o mesmo pull request recebe os
 commits novos (e serve para a revisão cruzada deixar comentários).
