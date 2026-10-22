@@ -26,14 +26,14 @@ trade-offs, ADRs e comportamento diante de falhas**.
 
 Todos online, pelo Teams, das 09h às 12h.
 
-| Encontro | Data | Formato | Material neste repositório | Entregável do cronograma oficial → onde é produzido |
-|---|---|---|---|---|
-| Aula 1 — DDD e linguagem ubíqua | 02/12 | conceitual, com slides | [guia da aula](./aulas_conceituais.md#aula-1--ddd-e-linguagem-ubíqua), [o caso](../caso/README.md), [glossário](../templates/glossario.md) (termos 📌) | glossário inicial: o professor apresenta os termos 📌 na aula; as equipes validam no **Lab 1** |
-| Aula 2 — Lab 1 | 04/12 | workshop | [Lab 1](../labs/1_dominio/README.md) | mapa de domínio, glossário revisado e decisões iniciais |
-| Aula 3 — System design e atributos de qualidade | 09/12 | conceitual, com slides | [guia da aula](./aulas_conceituais.md#aula-3--system-design-e-atributos-de-qualidade), [ficha de requisitos](../caso/ficha_requisitos.md) | requisitos e tabela inicial de trade-offs: o professor mostra a ficha e um exemplo da matriz; as equipes preenchem no **Lab 2** (2.1 e 2.6) |
-| Aula 4 — Lab 2 | 11/12 | workshop | [Lab 2](../labs/2_arquitetura/README.md) | C4, tabela de trade-offs e rascunhos de três ADRs |
-| Aula 5 — ADRs e documentação arquitetural | 16/12 | conceitual, com slides | [guia da aula](./aulas_conceituais.md#aula-5--adrs-e-documentação-arquitetural), [critérios de revisão dos ADRs](../templates/checklist_revisao_adr.md), [roteiro da apresentação](../templates/apresentacao.md) | critérios de revisão dos ADRs e organização da apresentação: entregues na aula; a revisão acontece na **consolidação da banca** (ou antes, opcionalmente) |
-| Aula 6 — Banca | 18/12 | banca | [Banca](../banca/README.md), [rubrica](../banca/rubrica.md), [cartões](../banca/cartoes_cenario.md), [perguntas](../banca/perguntas_individuais.md) | System Design final consolidado e avaliado |
+| Encontro | Formato | Material neste repositório | Entregável do cronograma oficial → onde é produzido |
+|---|---|---|---|
+| Aula 1 — DDD e linguagem ubíqua | conceitual, com slides | [guia da aula](./aulas_conceituais.md#aula-1--ddd-e-linguagem-ubíqua), [o caso](../caso/README.md), [glossário](../templates/glossario.md) (termos 📌) | glossário inicial: o professor apresenta os termos 📌 na aula; as equipes validam no **Lab 1** |
+| Aula 2 — Lab 1 | workshop | [Lab 1](../labs/1_dominio/README.md) | mapa de domínio, glossário revisado e decisões iniciais |
+| Aula 3 — System design e atributos de qualidade | conceitual, com slides | [guia da aula](./aulas_conceituais.md#aula-3--system-design-e-atributos-de-qualidade), [ficha de requisitos](../caso/ficha_requisitos.md) | requisitos e tabela inicial de trade-offs: o professor mostra a ficha e um exemplo da matriz; as equipes preenchem no **Lab 2** (2.1 e 2.6) |
+| Aula 4 — Lab 2 | workshop | [Lab 2](../labs/2_arquitetura/README.md) | C4, tabela de trade-offs e rascunhos de três ADRs |
+| Aula 5 — ADRs e documentação arquitetural | conceitual, com slides | [guia da aula](./aulas_conceituais.md#aula-5--adrs-e-documentação-arquitetural), [critérios de revisão dos ADRs](../templates/checklist_revisao_adr.md), [roteiro da apresentação](../templates/apresentacao.md) | critérios de revisão dos ADRs e organização da apresentação: entregues na aula; a revisão acontece na **consolidação da banca** (ou antes, opcionalmente) |
+| Aula 6 — Banca | banca | [Banca](../banca/README.md), [rubrica](../banca/rubrica.md), [cartões](../banca/cartoes_cenario.md), [perguntas](../banca/perguntas_individuais.md) | System Design final consolidado e avaliado |
 
 > As aulas 1, 3 e 5 **não têm prática obrigatória**. O cronograma oficial
 > lista entregáveis nelas; aqui, o professor os **apresenta** (glossário
@@ -46,11 +46,11 @@ Todos online, pelo Teams, das 09h às 12h.
 O B5 (banco de dados) e o B6 correm na mesma quinzena, em dias alternados.
 O B6 **não depende** dos labs do B5: o [caso](../caso/README.md) traz tudo
 o que é preciso, inclusive a figura do modelo e a tabela "o que já existe
-× o que é proposta". Se a turma já tiver feito o Lab 1 do B5 (03/12), use
+× o que é proposta". Se a turma já tiver feito o Lab 1 do B5, use
 isso a favor: a função `transferir()` e a chave de idempotência dão
 respostas concretas a "onde débito e crédito são confirmados" e "como
 evitar duplicidade". Os perfis de acesso e a visão do atendimento são do
-**Lab 3 do B5 (17/12)**, depois do Lab 2 do B6: o caso os descreve, mas a
+**Lab 3 do B5**, depois do Lab 2 do B6: o caso os descreve, mas a
 turma ainda não os terá feito.
 
 ## Preparação

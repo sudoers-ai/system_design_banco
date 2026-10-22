@@ -1,6 +1,6 @@
 # 1️⃣ Lab 1 — Domínio e responsabilidades
 
-> ⬅️ [README principal](../../README.md) · Lab 1 de 2 · Aula 2 (04/12/2026) · ⏱️ 180 min
+> ⬅️ [README principal](../../README.md) · Lab 1 de 2 · Aula 2 · ⏱️ 180 min
 
 > **A pergunta do negócio:** "Como uma transferência acontece de verdade,
 > o que pode dar errado no caminho e quem responde por cada parte?"

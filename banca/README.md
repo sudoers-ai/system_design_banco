@@ -1,6 +1,6 @@
 # 🎓 Banca final — System Design do Banco Sudoers
 
-> ⬅️ Anterior: [Lab 2 — Arquitetura e decisões](../labs/2_arquitetura/README.md) · [README principal](../README.md) · Aula 6 (18/12/2026) · ⏱️ 180 min
+> ⬅️ Anterior: [Lab 2 — Arquitetura e decisões](../labs/2_arquitetura/README.md) · [README principal](../README.md) · Aula 6 · ⏱️ 180 min
 
 > **A pergunta da banca:** "A arquitetura da sua equipe é coerente, do
 > domínio aos ADRs, e cada pessoa sabe defendê-la quando o cenário muda?"

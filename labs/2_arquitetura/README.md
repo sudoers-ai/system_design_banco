@@ -1,6 +1,6 @@
 # 2️⃣ Lab 2 — Arquitetura e decisões
 
-> ⬅️ Anterior: [Lab 1 — Domínio e responsabilidades](../1_dominio/README.md) · [README principal](../../README.md) · Lab 2 de 2 · Aula 4 (11/12/2026) · ⏱️ 180 min
+> ⬅️ Anterior: [Lab 1 — Domínio e responsabilidades](../1_dominio/README.md) · [README principal](../../README.md) · Lab 2 de 2 · Aula 4 · ⏱️ 180 min
 
 > **A pergunta do negócio:** "Como o sistema se organiza para transferir
 > sem duplicar, mostrar o saldo certo e avisar as partes, mesmo quando algo

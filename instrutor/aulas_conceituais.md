@@ -14,7 +14,7 @@ a turma chegue ao lab já falando a língua do produto.
 
 ## Aula 1 — DDD e linguagem ubíqua
 
-**02/12 · prepara o [Lab 1](../labs/1_dominio/README.md)**
+**Prepara o [Lab 1](../labs/1_dominio/README.md)**
 
 ### Objetivos
 
@@ -75,7 +75,7 @@ Storming.
 
 ## Aula 3 — System design e atributos de qualidade
 
-**09/12 · prepara o [Lab 2](../labs/2_arquitetura/README.md)**
+**Prepara o [Lab 2](../labs/2_arquitetura/README.md)**
 
 ### Objetivos
 
@@ -138,7 +138,7 @@ matriz de alternativas, benefícios, custos e riscos.
 
 ## Aula 5 — ADRs e documentação arquitetural
 
-**16/12 · prepara a [Banca](../banca/README.md)**
+**Prepara a [Banca](../banca/README.md)**
 
 ### Objetivos
 

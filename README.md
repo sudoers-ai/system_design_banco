@@ -42,14 +42,14 @@ pelo menos três ADRs e a análise de falhas**.
 
 Online, pelo Teams, das 09h às 12h.
 
-| Aula | Data | Formato | Material |
-|---|---|---|---|
-| 1 | 02/12/2026 | Slides: DDD e linguagem ubíqua | [o caso](./caso/README.md) e o [glossário inicial](./templates/glossario.md) |
-| 2 | 04/12/2026 | **Lab 1 — Mapeamento de domínio** | [labs/1_dominio](./labs/1_dominio/README.md) |
-| 3 | 09/12/2026 | Slides: system design e atributos de qualidade | a [ficha de requisitos](./caso/ficha_requisitos.md) |
-| 4 | 11/12/2026 | **Lab 2 — Arquitetura C4 e análise de decisões** | [labs/2_arquitetura](./labs/2_arquitetura/README.md) |
-| 5 | 16/12/2026 | Slides: ADRs e documentação arquitetural | os [critérios de revisão dos ADRs](./templates/checklist_revisao_adr.md) |
-| 6 | 18/12/2026 | **Banca final** | [banca](./banca/README.md) |
+| Aula | Formato | Material |
+|---|---|---|
+| 1 | Slides: DDD e linguagem ubíqua | [o caso](./caso/README.md) e o [glossário inicial](./templates/glossario.md) |
+| 2 | **Lab 1 — Mapeamento de domínio** | [labs/1_dominio](./labs/1_dominio/README.md) |
+| 3 | Slides: system design e atributos de qualidade | a [ficha de requisitos](./caso/ficha_requisitos.md) |
+| 4 | **Lab 2 — Arquitetura C4 e análise de decisões** | [labs/2_arquitetura](./labs/2_arquitetura/README.md) |
+| 5 | Slides: ADRs e documentação arquitetural | os [critérios de revisão dos ADRs](./templates/checklist_revisao_adr.md) |
+| 6 | **Banca final** | [banca](./banca/README.md) |
 
 As aulas 1, 3 e 5 não têm prática obrigatória. Os entregáveis são
 produzidos **nos labs**, aos poucos, e consolidados na banca. Nada fica
