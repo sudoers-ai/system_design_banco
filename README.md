@@ -157,6 +157,8 @@ make conferir nome=equipe-1 lab=1     # confere a estrutura da entrega (lab=1, 2
 * [🏦 O repositório do B5](https://github.com/sudoers-ai/database_engineer_banco): o banco de dados deste mesmo produto
 * [👩‍🏫 Material do instrutor](./instrutor/README.md)
 
+**📖 Para ler e assistir** (opcional): [As Rotas do Comércio e os Protocolos da Conexão](https://medium.com/@aquino.vale/cap%C3%ADtulo-2-as-rotas-do-com%C3%A9rcio-e-os-protocolos-da-conex%C3%A3o-5638d79707ac), no Medium, sobre como redes e protocolos ligam sistemas · [📺 vídeo](https://www.youtube.com/watch?v=GS_rhAobD1E&list=PLN6BLxkzCZuM)
+
 ---
 
 ## 🤝 Contribuição
