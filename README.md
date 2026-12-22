@@ -121,10 +121,16 @@ Faça antes da primeira aula.
 
 ### 1. Baixe o repositório
 
+Digite uma linha de cada vez:
+
 ```bash
+mkdir -p ~/jornada
+cd ~/jornada
 git clone https://github.com/sudoers-ai/system_design_banco.git
 cd system_design_banco
 ```
+
+É a mesma pasta do botão **Instalar**, então a Jornada reconhece a cópia. Se ela já estiver aberta, recarregue a página.
 
 (No Windows, no terminal do Ubuntu.)
 
