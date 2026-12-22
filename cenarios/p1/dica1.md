@@ -1,0 +1,1 @@
+**Dica 1: onde olhar.** Siga a chave da solicitação: onde ela nasce, quantas vezes nasce para o mesmo pedido e qual chave chega ao banco. Depois pergunte o que uma instância sabe sobre o que a outra fez.

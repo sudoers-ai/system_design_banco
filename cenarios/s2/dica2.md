@@ -1,0 +1,1 @@
+**Dica 2: o que está errado.** Sem esperar ninguém, o que só o primário tem se perde; um standby na mesma zona cai junto com ele; e, se o banco esperar por todos, uma cópia fora para as transferências.

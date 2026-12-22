@@ -1,0 +1,1 @@
+**Dica 3: como resolver.** Na confirmação, só `fila.adicionar(aviso)`. No envio, percorra `fila.pendentes(500)`, envie, marque como enviado só se veio `True` e pare no `ConnectionError`. No texto, `"%s %s." % (primeiro_nome, inicial_do_ultimo)`.

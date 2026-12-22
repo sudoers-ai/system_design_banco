@@ -1,0 +1,1 @@
+**Dica 3: como resolver.** Transferir: login, api_transferencias, banco_primario. Guardar o aviso: banco_primario. Consultar: login, api_consulta e a primeira cópia que estiver de pé entre replica_1, replica_2 e banco_primario.

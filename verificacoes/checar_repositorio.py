@@ -118,6 +118,8 @@ def checar_diagramas(r):
     r.titulo("Diagramas")
     total = 0
     for d in arquivos(".drawio"):
+        if d.split(os.sep)[0] == "cenarios":
+            continue  # o diagrama de um chamado é o problema a consertar, não um template
         total += 1
         try:
             paginas = abrir_drawio(d)

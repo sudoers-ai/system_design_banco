@@ -1,0 +1,1 @@
+**Dica 2: o que está errado.** São cinco pontos: um container sem tecnologia, três setas sem o que e o protocolo completos (uma delas sem texto nenhum), uma seta que manda o aviso sem cifra e o banco sem dono.

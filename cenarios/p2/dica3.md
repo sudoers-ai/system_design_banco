@@ -1,0 +1,1 @@
+**Dica 3: como resolver.** Em `atender`, grave também a recusa, com o motivo. Em `situacao`, pergunte primeiro ao banco (`banco.buscar`) e confira o dono com `banco.titular`; só depois olhe o registro, e só se `linha["cliente"]` for quem perguntou.

@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Peças comuns às verificações (só biblioteca padrão do Python 3)."""
 import base64
+import html
 import os
 import re
 import sys
@@ -74,7 +75,9 @@ def arquivos(extensao):
     das equipes (entregas/<equipe>/); o entregas/README.md entra."""
     for pasta, subpastas, nomes in os.walk(RAIZ):
         dentro_de_entregas = os.path.basename(pasta) == "entregas"
+        # chamados/ e saida/ são trabalho de quem estuda, fora do git
         subpastas[:] = sorted(s for s in subpastas if not s.startswith(".") and s != "__pycache__"
+                              and s not in ("chamados", "saida")
                               and not dentro_de_entregas)
         for n in sorted(nomes):
             if n.endswith(extensao):
@@ -97,8 +100,8 @@ def ancoras_de(md):
 
 
 # --------------------------------------------------------------- draw.io
-def abrir_drawio(caminho):
-    """Lê um .drawio e devolve [(nome_da_pagina, n_elementos, textos)].
+def modelos_drawio(caminho):
+    """Lê um .drawio e devolve [(nome_da_pagina, mxGraphModel)].
 
     Aceita os dois formatos que o draw.io grava: XML aberto e página
     comprimida (base64 + deflate). Levanta ValueError se não abrir."""
@@ -120,12 +123,61 @@ def abrir_drawio(caminho):
                 modelo = ElementTree.fromstring(xml)
             except Exception as erro:  # noqa: BLE001 - qualquer falha = não abre
                 raise ValueError("página %r comprimida ilegível (%s)" % (d.get("name"), erro))
+        paginas.append((d.get("name") or "?", modelo))
+    if not paginas:
+        raise ValueError("nenhuma página")
+    return paginas
+
+
+def celulas_de(modelo):
+    """As caixas e setas de uma página: id, texto, estilo, tipo, origem, destino.
+
+    Quando a pessoa usa "Editar dados" no draw.io, a célula ganha um elemento
+    por fora (<object> ou <UserObject>), com o texto em "label": vale também."""
+    raiz = modelo.find("root")
+    celulas = []
+    for filho in list(raiz) if raiz is not None else []:
+        if filho.tag == "mxCell":
+            c, ident, texto = filho, filho.get("id"), filho.get("value") or ""
+        else:
+            c, ident, texto = filho.find("mxCell"), filho.get("id"), filho.get("label") or ""
+            if c is None:
+                continue
+        celulas.append({"id": ident, "texto": texto, "estilo": c.get("style") or "",
+                        "caixa": c.get("vertex") == "1", "seta": c.get("edge") == "1",
+                        "origem": c.get("source"), "destino": c.get("target"),
+                        "pai": c.get("parent")})
+    return celulas
+
+
+def celulas_drawio(caminho):
+    """As células da PRIMEIRA página. Setas com o rótulo numa caixa filha
+    (o draw.io faz isso ao mover o rótulo) recebem o texto da filha."""
+    celulas = celulas_de(modelos_drawio(caminho)[0][1])
+    por_id = {c["id"]: c for c in celulas}
+    for c in celulas:
+        pai = por_id.get(c["pai"])
+        if pai is not None and pai["seta"] and c["texto"]:
+            pai["texto"] = (pai["texto"] + "<br>" + c["texto"]) if pai["texto"] else c["texto"]
+    return celulas
+
+
+def linhas_de(texto):
+    """O texto de uma caixa do draw.io como linhas simples (sem HTML)."""
+    t = re.sub(r"(?i)<br\s*/?>|</(div|p|li|h\d)>|<(div|p|li)\b[^>]*>", "\n", texto or "")
+    t = html.unescape(re.sub(r"<[^>]+>", "", t)).replace("\xa0", " ")
+    return [" ".join(l.split()) for l in t.split("\n") if l.strip()]
+
+
+def abrir_drawio(caminho):
+    """Lê um .drawio e devolve [(nome_da_pagina, n_elementos, textos)].
+    Levanta ValueError se não abrir."""
+    paginas = []
+    for nome, modelo in modelos_drawio(caminho):
         celulas = modelo.findall(".//mxCell")
         textos = [c.get("value") or "" for c in celulas]
         n = sum(1 for c in celulas if c.get("vertex") == "1" or c.get("edge") == "1")
-        paginas.append((d.get("name") or "?", n, textos))
-    if not paginas:
-        raise ValueError("nenhuma página")
+        paginas.append((nome, n, textos))
     return paginas
 
 

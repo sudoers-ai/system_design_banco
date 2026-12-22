@@ -1,0 +1,1 @@
+**Dica 3: como resolver.** No app, crie a chave uma vez e guarde no próprio pedido (`if "chave" not in pedido`). Na API, mande para o banco a chave que veio na solicitação e deixe o banco decidir a repetição: a memória local pode sair.
