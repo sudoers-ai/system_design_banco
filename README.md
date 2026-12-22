@@ -1,6 +1,7 @@
 # 🏛️ Banco Sudoers — System Design e Domínio
 
-<!-- JORNADA_NOME: pendente -->
+> 🗺️ **Na Jornada, este curso é «A transferência que precisa aguentar».** Você vai entender como o negócio funciona, decidir como o sistema se organiza e provar que ele aguenta falhas e crescimento.
+> Veja onde ele fica no [Mapa da Jornada](https://sudoers-ai.github.io/#/mapa/system_design_banco) e [como a Jornada funciona](https://sudoers-ai.github.io/#/como).
 
 > **Bloco B6 — Arquitetura Moderna: System Design e Domínio.** Programa de
 > Formação Tech Itaú e Impacta. Seis encontros de 3 horas: três aulas
