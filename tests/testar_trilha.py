@@ -84,6 +84,14 @@ DEFEITOS = [
 ]
 
 
+# (etapa, outra forma certa de fazer, como fazer): tem de continuar passando
+VARIACOES = [
+    (5, "nome de pessoa em duas linhas", lambda: troca("lab2/c4_contexto.drawio",
+        "Analista de prevenção a fraudes&lt;/b&gt;", "Analista de prevenção&lt;br&gt;a fraudes&lt;/b&gt;")),
+    (7, "componente sem a tecnologia", lambda: troca("lab2/c4_componentes.drawio", "Componente: filtro", "Componente")),
+]
+
+
 def subir():
     shutil.rmtree(ALUNO, ignore_errors=True)
     codigo, saida = rodar(os.path.join("scripts", "nova_equipe.py"), "meu")
@@ -123,6 +131,12 @@ def main():
                     shutil.copytree(projeto, ALUNO, dirs_exist_ok=True)
                     estragar()
                     nota(reprovou(etapa(n)), "etapa %d: %s não passa" % (n, nome))
+                for n, nome, variar in VARIACOES:
+                    subir()
+                    shutil.copytree(projeto, ALUNO, dirs_exist_ok=True)
+                    variar()
+                    codigo, saida = etapa(n)
+                    nota(codigo == 0, "etapa %d: %s também passa" % (n, nome))
         finally:
             shutil.rmtree(ALUNO, ignore_errors=True)
             if tinha:

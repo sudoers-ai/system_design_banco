@@ -106,12 +106,17 @@ def caixas_c4(celulas):
     achadas = []
     for c in celulas:
         linhas = linhas_de(c["texto"])
-        if not c["caixa"] or len(linhas) < 2:
+        if not c["caixa"]:
             continue
-        marca = re.match(r"^\[\s*(Pessoa|Sistema de software externo|Sistema de software|Sistema externo|"
-                         r"Container|Componente)[^:\]]*(?::\s*([^\]]*))?\]", linhas[1], re.I)
-        if marca:
-            achadas.append((linhas[0], marca.group(1).lower(), (marca.group(2) or "").strip(), linhas, c["id"]))
+        # o nome pode ocupar mais de uma linha: a marca [...] vem logo depois dele
+        for i, linha in enumerate(linhas[1:4], 1):
+            marca = re.match(r"^\[\s*(Pessoa|Sistema de software externo|Sistema de software|Sistema externo|"
+                             r"Container|Componente)[^:\]]*(?::\s*([^\]]*))?\]", linha, re.I)
+            if marca:
+                nome = " ".join(linhas[:i])
+                achadas.append((nome, marca.group(1).lower(), (marca.group(2) or "").strip(),
+                                [nome] + linhas[i:], c["id"]))
+                break
     return achadas
 
 
@@ -304,8 +309,8 @@ def etapa7():
         (any(c[1] == "container" and c[0].lower() in outros for c in caixas),
          "a borda tem o mesmo nome de um container do diagrama de containers"),
         (4 <= len(comps) <= 10, "de 4 a 10 componentes (há %d)" % len(comps)),
-        (bool(comps) and all(tecnologia_dita(c[2]) and len(c[3]) >= 3 for c in comps),
-         "todo componente com [Componente: tipo] e a responsabilidade"),
+        (bool(comps) and all(c[2].lower() not in ("tecnologia", "preencha") and len(c[3]) >= 3 for c in comps),
+         "todo componente marcado [Componente] (ou [Componente: tipo]) e com a responsabilidade"),
         (all(c[4] in ligadas for c in comps), "nenhum componente solto"),
         (bool(setas) and all(texto_seta(s) and "[protocolo]" not in texto_seta(s).lower() for s in setas),
          "toda seta com rótulo"),
