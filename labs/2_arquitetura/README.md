@@ -376,7 +376,7 @@ dar a resposta do B6):
 > transferência recebe o valor como `numeric` **sem escala** e recusa mais
 > de 2 casas antes de gravar (R6).
 >
-> **Condições de revisão.** Se o produto passar a operar com moedas de
+> **Condições de revisão.** Se o produto passar a operar com divisas de
 > mais de 2 casas decimais.
 
 ---

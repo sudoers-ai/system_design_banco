@@ -125,7 +125,7 @@ Os números (quantas por segundo, em quanto tempo) estão na
 
 | Dentro do produto | Fora do produto (não desenhe) |
 |---|---|
-| transferência interna entre contas do Banco Sudoers | PIX, TED, boleto, câmbio, outras moedas |
+| transferência interna entre contas do Banco Sudoers | PIX, TED, boleto, câmbio, outras divisas |
 | saldo e extrato | agendamento, limites diários, tarifas e juros |
 | situação de uma solicitação pela chave | abertura, encerramento e cadastro de contas (é do time de Cadastro) |
 | avisos de transferência para quem envia e quem recebe | autenticação do cliente (é do Login Sudoers) |
@@ -141,7 +141,7 @@ Os números (quantas por segundo, em quanto tempo) estão na
 As mesmas do B5 (as três primeiras) e mais duas, do B6 (as duas últimas):
 
 * só **transferência interna**; o dinheiro "de fora" entra por **aportes** (um crédito sem transferência);
-* uma moeda só (real) e nenhum juro;
+* uma única divisa (o real) e nenhum juro;
 * todos os dados são **sintéticos**;
 * os **números** da ficha de requisitos são **didáticos**: foram escolhidos para a turma calcular e decidir. Não são de nenhum banco ou sistema real;
 * os sistemas vizinhos (Login Sudoers, Cadastro, Provedor de notificações) **funcionam como descrito** aqui; você não precisa desenhar o lado de dentro deles.
