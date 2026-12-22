@@ -26,15 +26,18 @@ precisa de:
 Recomendado: o mesmo **Ubuntu no WSL** do B5. Se ainda não tem, siga o
 passo 1 do [guia de Windows do B5](https://github.com/sudoers-ai/database_engineer_banco/blob/main/docs/windows.md#passo-1--instalar-o-wsl2-com-ubuntu)
 (o B6 **não** precisa do passo 2, do Docker). Depois, no terminal do
-Ubuntu:
+Ubuntu. Digite uma linha de cada vez:
 
 ```bash
 sudo apt update && sudo apt install -y make git python3
-cd ~
+mkdir -p ~/jornada
+cd ~/jornada
 git clone https://github.com/sudoers-ai/system_design_banco.git
 cd system_design_banco
 make verificar
 ```
+
+É a mesma pasta do botão **Instalar**, então a Jornada reconhece a cópia. Se ela já estiver aberta, recarregue a página.
 
 > Sem WSL? Funciona também com o **Git for Windows** (Git Bash) e o
 > **Python** do python.org ou da Microsoft Store, sem `make`: veja
@@ -46,24 +49,34 @@ do Ubuntu, dentro da pasta.
 
 ### 🐧 Ubuntu (22.04 ou 24.04)
 
+Digite uma linha de cada vez:
+
 ```bash
 sudo apt update && sudo apt install -y make git python3
+mkdir -p ~/jornada
+cd ~/jornada
 git clone https://github.com/sudoers-ai/system_design_banco.git
 cd system_design_banco
 make verificar
 ```
+
+É a mesma pasta do botão **Instalar**, então a Jornada reconhece a cópia. Se ela já estiver aberta, recarregue a página.
 
 ### 🍎 macOS (12 ou mais novo)
 
 O Git, o `make` e o Python 3 vêm com as ferramentas de linha de comando da
-Apple. No Terminal:
+Apple. No Terminal, uma linha de cada vez:
 
 ```bash
 xcode-select --install     # se ainda não tiver; abre uma janela de instalação
+mkdir -p ~/jornada
+cd ~/jornada
 git clone https://github.com/sudoers-ai/system_design_banco.git
 cd system_design_banco
 make verificar
 ```
+
+É a mesma pasta do botão **Instalar**, então a Jornada reconhece a cópia. Se ela já estiver aberta, recarregue a página.
 
 ### O que o `make verificar` mostra
 
@@ -106,7 +119,7 @@ permite:
    Sem mover, o `make conferir` acusa "sem exportação".
 
 > No Windows com WSL, a pasta do repositório aparece no seletor de arquivos
-> em **Linux → Ubuntu → home → seu usuário → system_design_banco**, ou
+> em **Linux → Ubuntu → home → seu usuário → jornada → system_design_banco**, ou
 > digite `\\wsl$\Ubuntu\home\` na barra de endereço.
 
 > **Edição simultânea.** O draw.io sem conta não edita a várias mãos ao

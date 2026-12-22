@@ -66,7 +66,7 @@ arquitetura **coerente com os requisitos** e **bem defendida**.
 |---|---|---|---|
 | O provedor aguenta o pico de avisos? | 200 transferências/s × 2 avisos | 400/s, abaixo do limite de 500/s; **com 10×, 4.000/s** | (a equipe completa) |
 
-✅ **Checkpoint 2.1:** cinco metas com número e unidade; pelo menos duas
+✅ **Checkpoint 2.1:** cinco metas com número, unidade e onde se mede; pelo menos duas
 contas; as restrições RS1 e RS3 aparecem com consequência.
 
 ---

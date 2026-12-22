@@ -40,7 +40,7 @@ def main():
     else:
         r.erro("não consigo gravar em entregas/")
     if RAIZ.startswith("/mnt/") and "microsoft" in platform.release().lower():
-        r.aviso("o repositório está no disco do Windows (%s). Funciona, mas prefira clonar dentro do Ubuntu (cd ~)" % RAIZ)
+        r.aviso("o repositório está no disco do Windows (%s). Funciona, mas prefira clonar dentro do Ubuntu (cd ~/jornada)" % RAIZ)
     if r.erros:
         print("\nCorrija o que está com ❌ e rode de novo. Ajuda: docs/ferramentas.md\n")
         return 1

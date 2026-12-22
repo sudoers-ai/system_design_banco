@@ -16,13 +16,17 @@ sudo apt update && sudo apt install -y git python3 make
 
 ## Baixar o repositório
 
-Clone **dentro do Ubuntu** (na sua pasta pessoal), e não em `/mnt/c`:
+Clone **dentro do Ubuntu** (na pasta `~/jornada`), e não em `/mnt/c`. Digite uma linha de cada vez:
 
 ```bash
+mkdir -p ~/jornada
+cd ~/jornada
 git clone https://github.com/sudoers-ai/system_design_banco.git
 cd system_design_banco
 make verificar
 ```
+
+É a mesma pasta do botão **Instalar**, então a Jornada reconhece a cópia. Se ela já estiver aberta, recarregue a página.
 
 ## Abrir os diagramas
 

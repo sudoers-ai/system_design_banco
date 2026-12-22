@@ -16,7 +16,7 @@ Arquitetura sem número é opinião. A ficha dá o volume; a conta mostra o que 
 ## ▶️ Passo a passo
 
 Siga o [Lab 2, seção 2.1](../../labs/2_arquitetura/README.md#21-requisitos-e-restrições) com a [ficha de requisitos](../../caso/ficha_requisitos.md):
-cinco metas (com o código RNF, número e unidade), pelo menos duas contas, as premissas e as restrições.
+cinco metas (com o código RNF, número, unidade e onde se mede), pelo menos duas contas, as premissas e as restrições.
 Reescreva o "por que pesa" da linha de exemplo com as suas palavras.
 
 ## ✍️ Sua vez
