@@ -1,0 +1,18 @@
+# Opcional: o curso NÃO precisa de Docker. Este arquivo serve só ao
+# "make conferir-liga", que mostra o seu andamento rodando na imagem da Liga.
+# Não abre porta, não usa rede e só lê os seus arquivos.
+name: jornada_dados_system_design_banco
+
+services:
+  conferencia:
+    image: ghcr.io/sudoers-ai/liga-python:${FAMILIA:-2027.1}
+    container_name: system_design_banco_conferencia
+    network_mode: none
+    working_dir: /trabalho
+    volumes:
+      - ./:/trabalho:ro
+    environment:
+      HOME: /tmp
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONUNBUFFERED: "1"
+    command: ["python3", "verificacoes/trilha.py", "status"]

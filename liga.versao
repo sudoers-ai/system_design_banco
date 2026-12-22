@@ -1,0 +1,4 @@
+# A família de imagens da Liga que a conferência OPCIONAL deste curso usa
+# (make conferir-liga). O curso roda na sua máquina, com python3 e make: não há
+# banco nem dados para carregar, por isso há FAMILIA e não há MOMENTO.
+FAMILIA=2027.1
