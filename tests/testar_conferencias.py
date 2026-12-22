@@ -211,11 +211,87 @@ def linhas_de_tabela():
         nota(codigo == 0 and "etapa 11" in saida, "status: a linha com colunas faltando não derruba a lista")
 
 
+# ------------------------------------------------------------------ o texto do modelo não é trabalho
+FRASE = "Frase escrita por quem estuda, com o seu motivo."
+SECOES_DO_ADR = ("Resumo para o negócio", "Contexto", "Decisão", "Justificativa", "Consequências",
+                 "Condições de revisão")
+
+
+def adr_preenchido(so_apagado=None):
+    """O modelo do ADR todo respondido; na seção `so_apagado`, os "(preencha)" são só apagados."""
+    t = ler("templates/adr.md")
+    t = re.sub(r"(?m)^# ADR-000.*$", "# ADR-001 — Separar os contextos", t)
+    t = t.replace("proposto / aceito / substituído por ADR-NNN / descontinuado", "aceito")
+    partes = re.split(r"(?m)^(?=## )", t)
+    partes[0] = re.sub(r"\(preencha[^)]*\)", "R8", partes[0])
+    for i, parte in enumerate(partes[1:], 1):
+        resposta = "" if parte.splitlines()[0][3:] == so_apagado else FRASE
+        partes[i] = parte.replace("(preencha)", resposta)
+    return "".join(partes)
+
+
+def sequencias_preenchidas(estado_final):
+    """O modelo das sequências respondido; no lugar do "(preencha)" do estado final, `estado_final`."""
+    t = ler("templates/sequencias.md")
+    t = t.replace("o que o cliente vê. (preencha)", "o que o cliente vê. " + estado_final)
+    return re.sub(r"\(preencha[^)]*\)", "texto", t)
+
+
+def texto_do_modelo_na_etapa(n, rel, texto, comeco):
+    with recem_criada():
+        escrever(rel, texto)
+        return passou(getattr(trilha, "etapa%d" % n)(), comeco)
+
+
+def modelo_nao_conta():
+    adr = "adr/ADR-001-fronteiras-dos-contextos.md"
+    with recem_criada():
+        escrever(adr, adr_preenchido())
+        nota(trilha.adr_completo(os.path.basename(adr)), "ADR: o modelo respondido está completo")
+        for secao in SECOES_DO_ADR:
+            escrever(adr, adr_preenchido(secao))
+            nota(not trilha.adr_completo(os.path.basename(adr)),
+                 "ADR: a seção \"%s\" só com o texto do modelo não conta" % secao)
+
+    item = "o ADR-001 tem contexto"
+    nota(texto_do_modelo_na_etapa(3, adr, adr_preenchido(), item), "etapa 3: o ADR respondido passa")
+    for secao in ("Contexto", "Decisão"):
+        nota(not texto_do_modelo_na_etapa(3, adr, adr_preenchido(secao), item),
+             "etapa 3: \"%s\" só com o texto do modelo não passa" % secao)
+
+    seq, item = "lab2/sequencias.md", "um cenário de falha"
+    apagado = sequencias_preenchidas("")
+    reescrito = apagado.replace("quantos avisos,\no que", "quantos avisos, o\nque")
+    for texto, esperado, nome in (
+            (apagado, False, "o estado final só com o texto do modelo não passa"),
+            (reescrito, False, "o texto do modelo quebrado em outra linha também não passa"),
+            (sequencias_preenchidas("1 débito e 2 avisos."), True, "o estado final na mesma linha passa"),
+            (sequencias_preenchidas("\n1 débito e 2 avisos."), True, "o estado final na linha de baixo passa")):
+        nota(texto_do_modelo_na_etapa(8, seq, texto, item) == esperado, "etapa 8: " + nome)
+
+    modelo = re.sub(r"\(preencha[^)]*\)", "", ler("templates/apresentacao.md"))
+    for palavras, esperado, nome in (
+            (0, False, "o modelo sem os \"(preencha)\" não é a defesa"),
+            (149, False, "149 palavras próprias ainda não bastam"),
+            (150, True, "150 palavras próprias passam")):
+        texto = modelo + "\n" + " ".join("defesa%d" % i for i in range(palavras)) + "\n"
+        nota(texto_do_modelo_na_etapa(11, "banca/apresentacao.md", texto, "o roteiro tem a defesa") == esperado,
+             "etapa 11: " + nome)
+
+
+def contagem_da_defesa():
+    with recem_criada():
+        nota(any(texto.endswith("(há 0)") for _, texto in trilha.etapa11()),
+             "etapa 11: o modelo intocado tem 0 palavras próprias")
+
+
 def main():
     etapa3_tipos()
     p3_por_segundo()
     limite_de_tempo()
     linhas_de_tabela()
+    modelo_nao_conta()
+    contagem_da_defesa()
     if falhas:
         print("\n%d item(ns) reprovado(s)." % len(falhas))
         return 1

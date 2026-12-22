@@ -29,8 +29,15 @@ def caminho(rel):
     return os.path.join(ALUNO, rel)
 
 
+def so_o_escrito(t):
+    """Sem as instruções (linhas com >), sem os comentários e sem os blocos opcionais."""
+    t = re.sub(r"(?s)<details>.*?</details>", "", t)
+    t = re.sub(r"(?s)<!--.*?-->", "", t)
+    return "\n".join(l for l in t.splitlines() if not l.startswith(">"))
+
+
 def texto_de(rel):
-    """O que a pessoa escreveu: sem as instruções (linhas com >) e sem os blocos opcionais."""
+    """O que está no arquivo da pessoa, sem as instruções (linhas com >) e sem os blocos opcionais."""
     try:
         with open(caminho(rel), encoding="utf-8") as f:
             t = f.read()
@@ -38,9 +45,25 @@ def texto_de(rel):
         raise Falta("falta o arquivo entregas/meu/%s" % rel)
     except UnicodeDecodeError:
         raise Falta("entregas/meu/%s não está em UTF-8" % rel)
-    t = re.sub(r"(?s)<details>.*?</details>", "", t)
-    t = re.sub(r"(?s)<!--.*?-->", "", t)
-    return "\n".join(l for l in t.splitlines() if not l.startswith(">"))
+    return so_o_escrito(t)
+
+
+def modelo_de(nome):
+    """O modelo templates/<nome>, lido como o arquivo da pessoa."""
+    with open(os.path.join(RAIZ, "templates", nome), encoding="utf-8") as f:
+        return so_o_escrito(f.read())
+
+
+def sem_modelo(trecho, modelo):
+    """O que sobra de `trecho` sem o texto que já vem no `modelo`, mesmo com as linhas quebradas em outro ponto."""
+    pedacos = [re.findall(r"[^\s*_#]+", p)
+               for linha in modelo.splitlines()
+               for p in re.split(r"(?<!\\)\||\(preencha[^)]*\)", linha)
+               if any(c.isalnum() for c in p)]
+    for palavras in sorted(pedacos, key=lambda p: -len(" ".join(p))):
+        padrao = r"[\s*_#]*".join(map(re.escape, palavras))
+        trecho = re.sub(r"(?<!\w)%s(?!\w)" % padrao, " ", trecho, count=1)  # uma vez por vez que o modelo traz
+    return trecho
 
 
 def diagrama(rel):
@@ -90,10 +113,16 @@ def sem_campo(rel, texto):
     return (not n, "%s sem nenhum campo \"(preencha)\"%s" % (rel, " (faltam %d)" % n if n else ""))
 
 
-def resposta(texto, rotulo):
+def depois_de(texto, rotulo):
     """O texto depois de **rótulo:** (até a próxima linha em branco)."""
     achado = re.search(r"\*\*%s[^*]*\*\*(.*?)(?:\n\s*\n|\Z)" % rotulo, texto, re.S)
-    return bool(achado) and cheia(achado.group(1))
+    return achado.group(1) if achado else ""
+
+
+def resposta(texto, rotulo, modelo):
+    """Há resposta depois de **rótulo:**, além do que o modelo já traz ali."""
+    trecho = depois_de(texto, rotulo)
+    return FALTA not in trecho and cheia(sem_modelo(trecho, depois_de(modelo, rotulo)).strip())
 
 
 def exportado(rel):
@@ -220,8 +249,9 @@ def etapa3():
     if not adr:
         return r + [(False, "o ADR-001 (fronteiras dos contextos) está na pasta adr/")]
     a = texto_de("adr/" + adr)
-    r.append((corrido(secao(a, "Contexto")) and len(completas(tabela(secao(a, "Alternativas")), 2)) >= 2
-              and corrido(secao(a, "Decisão")),
+    m = modelo_de("adr.md")
+    r.append((corrido(a, m, "Contexto") and len(completas(tabela(secao(a, "Alternativas")), 2)) >= 2
+              and corrido(a, m, "Decisão"),
               "o ADR-001 tem contexto, decisão e pelo menos 2 alternativas"))
     return r
 
@@ -231,9 +261,10 @@ def tabela_toda(bloco):
     return [l for l in tabela(bloco) if l and l[0]]
 
 
-def corrido(trecho):
-    """Uma seção de texto corrido foi escrita (e não ficou campo por preencher)."""
-    return FALTA not in trecho and len(re.sub(r"[\s*_#|:-]", "", trecho)) >= 20
+def corrido(texto, modelo, titulo):
+    """A seção de texto corrido foi escrita (o que já vem no modelo não conta) e não ficou campo por preencher."""
+    trecho = secao(texto, titulo)
+    return FALTA not in trecho and len(re.sub(r"[\s*_#|:-]", "", sem_modelo(trecho, secao(modelo, titulo)))) >= 20
 
 
 def etapa4():
@@ -328,14 +359,16 @@ def etapa8():
     t = texto_de("lab2/sequencias.md")
     principal = secao(t, r"1\. Fluxo principal")
     passos = completas(tabela(principal), 5)
+    modelo = modelo_de("sequencias.md")
     nomes = {c[0].lower() for c in containers() if not c[0].lower().startswith(("app ", "banco de dados"))}
     citados = " | ".join(l[1] + " | " + l[2] for l in passos).lower()
     r = [(len(passos) >= 6, "o fluxo principal com pelo menos 6 passos (há %d)" % len(passos)),
          (any(n in citados for n in nomes), "os participantes usam os nomes dos containers do seu C4"),
-         (resposta(principal, "Onde o débito") and resposta(principal, "Em que passo"),
+         (resposta(principal, "Onde o débito", modelo) and resposta(principal, "Em que passo", modelo),
           "onde débito e crédito são confirmados e quando o cliente recebe a resposta")]
     falha = secao(t, r"2\. Cenário de falha")
-    r.append((len(completas(tabela(falha))) >= 3 and resposta(falha, "Estado final") and resposta(falha, "Qual invariante"),
+    r.append((len(completas(tabela(falha))) >= 3 and resposta(falha, "Estado final", modelo)
+              and resposta(falha, "Qual invariante", modelo),
               "um cenário de falha com pelo menos 3 passos, o estado final e a invariante"))
     r.append((FALTA not in principal + falha, "as seções 1 e 2 sem nenhum \"(preencha)\""))
     perguntas = completas(tabela(secao(texto_de("lab2/perguntas_arquitetura.md"), "As perguntas")), 4)
@@ -354,10 +387,12 @@ def adr_completo(nome):
     a = texto_de("adr/" + nome)
     estado = next((l[1] for l in [x.strip().strip("|").split("|") for x in a.splitlines() if "**Estado**" in x]
                    if len(l) > 1), "")
+    m = modelo_de("adr.md")
+    revisao = sem_modelo(secao(a, "Condições de revisão"), secao(m, "Condições de revisão")).strip()
     return (FALTA not in a and "ADR-000" not in a and "proposto / aceito" not in estado and cheia(estado)
-            and all(corrido(secao(a, s)) for s in ("Resumo para o negócio", "Contexto", "Decisão",
-                                                   "Justificativa", "Consequências"))
-            and cheia(secao(a, "Condições de revisão").strip())
+            and all(corrido(a, m, s) for s in ("Resumo para o negócio", "Contexto", "Decisão",
+                                              "Justificativa", "Consequências"))
+            and cheia(revisao)
             and len(completas(tabela(secao(a, "Alternativas")), 2)) >= 2
             and bool(re.search(r"\b(RNF-\w+|RS?\d+|RF\d+)\b", a)))
 
@@ -398,7 +433,11 @@ def etapa10():
 
 def etapa11():
     t = texto_de("banca/apresentacao.md")
-    return [sem_campo("apresentacao.md", t), (len(t.split()) >= 150, "o roteiro tem a defesa escrita")]
+    escrito = sem_modelo(re.sub(r"\(preencha[^)]*\)", " ", t), modelo_de("apresentacao.md"))
+    palavras = sum(1 for p in escrito.split() if any(c.isalnum() for c in p))
+    return [sem_campo("apresentacao.md", t),
+            (palavras >= 150, "o roteiro tem a defesa escrita: 150 palavras suas, sem contar as do modelo (há %d)"
+             % palavras)]
 
 
 # número: (função, título, roteiro, conta)
