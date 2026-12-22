@@ -8,6 +8,7 @@ Cada caso monta, numa pasta temporária, um trabalho de mentira feito só para
 enganar a conferência. A sua entregas/meu não é tocada.
 """
 import contextlib
+import io
 import os
 import re
 import shutil
@@ -171,10 +172,50 @@ def limite_de_tempo():
         nota("procure um laço sem fim" in saida, "chamados: " + nome)
 
 
+# ------------------------------------------------------------------ etapa 8 e status: linhas de tabela
+def sequencias_com_passos(linha):
+    """O modelo das sequências com os 6 passos do fluxo principal trocados por `linha`."""
+    t = ler("templates/sequencias.md")
+    passos = "\n".join(linha % n for n in range(1, 7))
+    return re.sub(r"(?s)\| 1 \| App Sudoers .*?\n(?=\n)", lambda _: passos + "\n", t, count=1)
+
+
+def sem_cair(chamada):
+    """(resultado, saída) da chamada; o resultado é None se o programa caiu."""
+    saida = io.StringIO()
+    try:
+        with contextlib.redirect_stdout(saida):
+            return chamada(), saida.getvalue()
+    except Exception:  # noqa: BLE001
+        return None, saida.getvalue()
+
+
+def linhas_de_tabela():
+    nota(trilha.tabela("| a | b |\n|---|---|\n| x | y\n| z | (preencha)") == [["x", "y"], ["z", "(preencha)"]],
+         "tabela: a linha sem a barra no fim mantém a última célula")
+    nota(trilha.tabela("| a | b |\n|---|---|\n| x | y\\|\n| z | w |") == [["x", "y\\|"], ["z", "w"]],
+         "tabela: a barra escapada no fim é texto da célula")
+
+    with recem_criada():
+        escrever("lab2/sequencias.md",
+                 sequencias_com_passos("| %d | App Sudoers | API | pedir | HTTPS | dados | rede"))
+        itens, _ = sem_cair(trilha.etapa8)
+        nota(bool(itens) and passou(itens, "o fluxo principal com pelo menos 6 passos (há 6)"),
+             "etapa 8: passos sem a barra no fim são lidos")
+
+    with recem_criada():
+        escrever("lab2/sequencias.md", sequencias_com_passos("| %d | App Sudoers"))
+        codigo, saida = sem_cair(lambda: trilha.conferir(8))
+        nota(codigo == 1 and "ainda não" in saida, "etapa 8: linha com colunas faltando vira item reprovado")
+        codigo, saida = sem_cair(trilha.status)
+        nota(codigo == 0 and "etapa 11" in saida, "status: a linha com colunas faltando não derruba a lista")
+
+
 def main():
     etapa3_tipos()
     p3_por_segundo()
     limite_de_tempo()
+    linhas_de_tabela()
     if falhas:
         print("\n%d item(ns) reprovado(s)." % len(falhas))
         return 1

@@ -67,7 +67,9 @@ def tabela(texto):
     linhas = []
     for l in texto.splitlines():
         if l.strip().startswith("|"):
-            celulas = re.split(r"(?<!\\)\|", l.strip())[1:-1]
+            celulas = re.split(r"(?<!\\)\|", l.strip())[1:]
+            if celulas and not celulas[-1]:  # a barra que fecha a linha é opcional
+                celulas.pop()
             linhas.append([c.strip() for c in celulas])
         elif linhas:
             break
@@ -421,6 +423,9 @@ def rodar(n):
         return ETAPAS[n][0]()
     except Falta as erro:
         return [(False, str(erro))]
+    except Exception as erro:  # noqa: BLE001 - um arquivo fora do formato não derruba o status
+        return [(False, "não deu para conferir esta etapa: veja se as linhas das tabelas têm todas as colunas "
+                        "(%s: %s)" % (type(erro).__name__, erro))]
 
 
 def conferir(n):
