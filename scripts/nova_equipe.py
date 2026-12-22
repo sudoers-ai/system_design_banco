@@ -34,8 +34,12 @@ def main():
         criados += 1
     print("\n  %s✅%s entregas/%s: %d arquivo(s) criado(s), %d já existia(m) e foram mantidos.\n"
           % (VERDE, FIM, nome, criados, mantidos))
-    print("  Próximo passo: abra entregas/%s/README.md e preencha os integrantes." % nome)
-    print("  Para conferir a qualquer momento: make conferir nome=%s lab=1\n" % nome)
+    if nome == "meu":
+        print("  Próximo passo: o roteiro da etapa 1, em trilha/01_quadro/README.md")
+        print("  Para conferir: make conferir e=1   ·   o seu andamento: make status\n")
+    else:
+        print("  Próximo passo: abra entregas/%s/README.md e preencha os integrantes." % nome)
+        print("  Para conferir a qualquer momento: make conferir nome=%s lab=1\n" % nome)
     return 0
 
 

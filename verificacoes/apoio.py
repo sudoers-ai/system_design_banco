@@ -5,7 +5,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from comum import celulas_drawio, linhas_de  # noqa: E402,F401
+from comum import celulas_drawio, linhas_de, tipo_da_cor  # noqa: E402,F401
 
 
 class Recusa(Exception):

@@ -64,6 +64,8 @@ def checar_links(r):
                 continue
             if trecho.startswith("entregas/") and trecho.count("/") > 1:
                 continue  # caminho dentro da pasta de uma equipe, criada na aula
+            if trecho.rstrip("/") == "entregas/meu":
+                continue  # a pasta de quem faz sozinho, criada pelo make subir
             if trecho in DESTINOS_NA_EQUIPE:
                 continue  # caminho relativo à pasta da equipe (ex.: banca/apresentacao.md)
             n_caminhos += 1

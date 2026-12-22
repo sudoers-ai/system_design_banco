@@ -169,6 +169,33 @@ def linhas_de(texto):
     return [" ".join(l.split()) for l in t.split("\n") if l.strip()]
 
 
+# as cores da legenda do curso e as equivalentes da paleta do draw.io
+CORES_DE_NOTA = {
+    "evento": ["#FFB570", "#FFE6CC", "#FFCC99"],
+    "comando": ["#A9C4EB", "#DAE8FC", "#99CCFF"],
+    "ator": ["#FFF2CC", "#FFFF99"],
+    "regra": ["#E1D5E7", "#CC99FF"],
+    "resultado": ["#D5E8D4", "#CDEB8B"],
+    "sistema externo": ["#F5D0E8", "#FFCCE6"],
+    "dúvida": ["#E85C5C", "#F8CECC", "#FF9999"],
+}
+
+
+def tipo_da_cor(estilo):
+    """O tipo de nota do Event Storming pela cor de preenchimento (ou None)."""
+    achado = re.search(r"fillColor=(#[0-9A-Fa-f]{6})", estilo or "")
+    if not achado:
+        return None
+
+    def rgb(cor):
+        return [int(cor[i:i + 2], 16) for i in (1, 3, 5)]
+
+    alvo = rgb(achado.group(1))
+    perto, tipo = min((sum((a - b) ** 2 for a, b in zip(alvo, rgb(c))), t)
+                      for t, cores in CORES_DE_NOTA.items() for c in cores)
+    return tipo if perto <= 600 else None
+
+
 def abrir_drawio(caminho):
     """Lê um .drawio e devolve [(nome_da_pagina, n_elementos, textos)].
     Levanta ValueError se não abrir."""

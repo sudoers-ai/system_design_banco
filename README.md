@@ -1,5 +1,7 @@
 # 🏛️ Banco Sudoers — System Design e Domínio
 
+<!-- JORNADA_NOME: pendente -->
+
 > **Bloco B6 — Arquitetura Moderna: System Design e Domínio.** Programa de
 > Formação Tech Itaú e Impacta. Seis encontros de 3 horas: três aulas
 > conceituais, dois workshops práticos e a banca final. Você não precisa
@@ -18,13 +20,54 @@ falhas e crescimento.
 > * o **[caso](./caso/README.md)**, autossuficiente (não depende dos labs do B5), e a **[ficha de requisitos](./caso/ficha_requisitos.md)** com metas mensuráveis;
 > * os **roteiros** dos dois labs e da banca, com tempos, checkpoints e critérios de conclusão;
 > * os **templates** de todos os entregáveis: Markdown para glossário, contextos, requisitos, trade-offs e ADRs; `.drawio` para o Event Storming e o C4;
-> * as **verificações** da estrutura das entregas (`make conferir`).
+> * as **verificações** da estrutura das entregas (`make conferir`);
+> * o **[passo a passo](#-na-jornada-você-faz-sozinho)** para quem faz sozinho e nove **[chamados do dia a dia](./cenarios/README.md)**.
 >
 > O seu trabalho é decidir e justificar, não preencher formulário.
 
 ---
 
+## 🧭 Na Jornada: você faz sozinho
+
+Na Jornada de Dados não há equipe nem banca: o projeto é seu, na pasta
+`entregas/meu`, e cada etapa tem a sua prova. Onde um roteiro de lab diz
+"a equipe", leia "você".
+
+```bash
+make subir            # cria a sua pasta (não liga servidor nenhum)
+make conferir e=1     # confere a etapa 1
+make status           # o que já passou, o que conta e o que é extra
+```
+
+| Etapa | O que você faz | Conta? | A prova |
+|---|---|---|---|
+| 0 | [Começar](./trilha/00_comecar/README.md) | base | `make conferir e=0` |
+| 1 | [O quadro da transferência](./trilha/01_quadro/README.md) | **conta** | `make conferir e=1` |
+| 2 | [A linguagem do negócio](./trilha/02_glossario/README.md) | **conta** | `make conferir e=2` |
+| 3 | [Os contextos e o primeiro ADR](./trilha/03_contextos/README.md) | **conta** | `make conferir e=3` |
+| 4 | [Requisitos e contas](./trilha/04_requisitos/README.md) | **conta** | `make conferir e=4` |
+| 5 | [C4 de contexto](./trilha/05_c4_contexto/README.md) | **conta** | `make conferir e=5` |
+| 6 | [C4 de containers e os donos dos dados](./trilha/06_c4_containers/README.md) | **conta** | `make conferir e=6` |
+| 7 | [C4 de componentes](./trilha/07_c4_componentes/README.md) | **conta** | `make conferir e=7` |
+| 8 | [O fluxo, as falhas e as sete perguntas](./trilha/08_falhas/README.md) | **conta** | `make conferir e=8` |
+| 9 | [Trade-offs e ADRs](./trilha/09_decisoes/README.md) | **conta** | `make conferir e=9` |
+| 10 | [Revisar o próprio trabalho](./trilha/10_revisao/README.md) | extra | `make conferir e=10` |
+| 11 | [Preparar a defesa](./trilha/11_defesa/README.md) | extra | `make conferir e=11` |
+
+São **9 etapas que contam**. Depois (ou no meio), os
+**[chamados do dia a dia](./cenarios/README.md)**: três Júnior, três Pleno e três Sênior, com
+problemas de verdade do mesmo sistema (`make cenarios`).
+
+A conferência vê se o que cada etapa pede está lá. Ela não diz se a sua
+decisão é a melhor: em arquitetura há mais de uma resposta certa. Antes de
+dar por pronto, passe pelo [checklist](./docs/checklist.md). No Windows, comece
+pelo [guia do WSL2](./docs/windows.md).
+
+---
+
 ## 🎯 O que você vai aprender
+
+Os encontros e a banca abaixo são o formato das turmas em equipe.
 
 | Encontro | Pergunta que você vai saber responder | Com o quê |
 |---|---|---|
@@ -124,7 +167,9 @@ está tudo pronto.
 | [`labs/2_arquitetura/`](./labs/2_arquitetura/README.md) | Lab 2: roteiro e guia rápido de C4 |
 | [`banca/`](./banca/README.md) | roteiro da banca, cartões de mudança de cenário, rubrica, perguntas |
 | [`templates/`](./templates/) | os modelos de todos os entregáveis (`.md` e `diagramas/*.drawio`) |
-| [`entregas/`](./entregas/README.md) | a pasta de cada equipe (`make equipe`) e como entregar pelo Git |
+| [`trilha/`](./trilha/00_comecar/README.md) | o passo a passo de quem faz sozinho, uma pasta por etapa |
+| [`cenarios/`](./cenarios/README.md) | os chamados do dia a dia (`make cenario c=j1`) |
+| [`entregas/`](./entregas/README.md) | a sua pasta (`make subir`) ou a de cada equipe (`make equipe`) e como entregar pelo Git |
 | [`instrutor/`](./instrutor/README.md) | preparação, cronogramas, guia das aulas conceituais, avaliação |
 | [`docs/`](./docs/) | ferramentas, conceitos do bloco, caminho de retomada |
 | [`verificacoes/`](./verificacoes/README.md) | as conferências automáticas (e o que elas **não** fazem) |
@@ -136,6 +181,12 @@ está tudo pronto.
 ```bash
 make ajuda                            # lista os comandos
 make verificar                        # confere a máquina
+make subir                            # sozinho: cria entregas/meu
+make conferir e=1                     # sozinho: confere uma etapa
+make status                           # sozinho: etapas feitas, que contam e extras
+make cenario c=j1                     # abre um chamado (c=0 desfaz os abertos)
+make dica c=j1                        # a próxima dica (são 3)
+make conferir c=j1                    # confere o chamado
 make equipe nome=equipe-1             # cria a pasta da equipe a partir dos templates
 make conferir nome=equipe-1 lab=1     # confere a estrutura da entrega (lab=1, 2 ou banca)
 ```
@@ -153,11 +204,30 @@ make conferir nome=equipe-1 lab=1     # confere a estrutura da entrega (lab=1, 2
 * [🗺️ Guia rápido de C4](./labs/2_arquitetura/guia_c4.md): os três níveis e por que "container" não é Docker
 * [🔁 Faltei num encontro](./docs/retomada.md): o caminho de retomada para cada aula
 * [📏 Rubrica da banca](./banca/rubrica.md): pública desde o primeiro dia
+* [✅ Checklist antes de dar por pronto](./docs/checklist.md)
+* [🪟 Windows com WSL2](./docs/windows.md)
 * [🧰 Ferramentas](./docs/ferramentas.md): draw.io, Miro, Git; Windows, Ubuntu, Mac e computador da empresa
 * [🏦 O repositório do B5](https://github.com/sudoers-ai/database_engineer_banco): o banco de dados deste mesmo produto
 * [👩‍🏫 Material do instrutor](./instrutor/README.md)
 
-**📖 Para ler e assistir** (opcional): [As Rotas do Comércio e os Protocolos da Conexão](https://medium.com/@aquino.vale/cap%C3%ADtulo-2-as-rotas-do-com%C3%A9rcio-e-os-protocolos-da-conex%C3%A3o-5638d79707ac), no Medium, sobre como redes e protocolos ligam sistemas · [📺 vídeo](https://www.youtube.com/watch?v=GS_rhAobD1E&list=PLN6BLxkzCZuM)
+## 📺 Recursos complementares
+
+Opcional: para ver o assunto explicado de outro jeito, no canal.
+
+| Quando | Aula |
+|---|---|
+| Antes de começar | [Capítulo 02 - As Rotas do Comércio e os Protocolos da Conexão](https://www.youtube.com/watch?v=GS_rhAobD1E&list=PLN6BLxkzCZuM) |
+| Etapa 4 e chamados `s1` e `s3` | [NoSQL na Prática \| Aula 11 – Teorema CAP: consistência, disponibilidade e tolerância a partições](https://www.youtube.com/watch?v=6-USXehk-xk) |
+| Etapa 4 | [DBRE com PostgreSQL \| Aula 03 – Confiabilidade, monitoramento e observabilidade](https://www.youtube.com/watch?v=UJb3nFhQ34s) |
+| Etapa 6 | [DBRE com PostgreSQL \| Aula 02 – Banco ou aplicação: quem leva a culpa e o papel do DBRE](https://www.youtube.com/watch?v=1NKde0WwIb8) |
+| Etapa 6 e chamado `s1` | [NoSQL na Prática \| Aula 18 – Replicação e sharding: como escalar leitura e escrita (base do MongoDB)](https://www.youtube.com/watch?v=jRneTpNoCb0) |
+| Etapa 8 e chamado `s2` | [DBRE com PostgreSQL \| Aula 23 – Durabilidade, WAL e streaming: ler o log para fazer CDC](https://www.youtube.com/watch?v=lddXcbE1zPs) |
+| Etapa 8 e chamado `s2` | [DBRE com PostgreSQL \| Aula 51 – Réplica fora do ar e réplica síncrona: o que acontece com o primário](https://www.youtube.com/watch?v=wvbYRaL7_10) |
+| Chamado `s2` | [DBRE com PostgreSQL \| Aula 48 – Log shipping x streaming: latência, RPO, failover e failback](https://www.youtube.com/watch?v=nl3nCJ2iUKg) |
+| Chamado `s2` | [DBRE com PostgreSQL \| Aula 53 – Failover manual: promover a réplica, timeline e que ficou para trás](https://www.youtube.com/watch?v=c7_klZschnw) |
+| Etapa 9 | [NoSQL na Prática \| Aula 12 – CAP na prática: AP, CP, CA e o PACELC](https://www.youtube.com/watch?v=tyFp53i6Fzw) |
+
+📖 Para ler: [As Rotas do Comércio e os Protocolos da Conexão](https://medium.com/@aquino.vale/cap%C3%ADtulo-2-as-rotas-do-com%C3%A9rcio-e-os-protocolos-da-conex%C3%A3o-5638d79707ac), no Medium, sobre como redes e protocolos ligam sistemas.
 
 ---
 
@@ -169,6 +239,7 @@ repositório (sem rede e sem Docker, alguns segundos):
 ```bash
 make checar                          # links, caminhos, templates, diagramas e tempos dos roteiros
 python3 verificacoes/autoteste.py    # cria uma equipe de teste e roda os comandos dos roteiros
+make testar-sem-solucao SIM=1        # a prova pública (apaga entregas/meu e chamados/)
 ```
 
 ## 📜 Licença
@@ -177,4 +248,4 @@ Este projeto está licenciado sob a **Licença SUDOERS**.
 
 ---
 
-# ➡️ Comece pelo [caso](./caso/README.md) e siga para o [Lab 1](./labs/1_dominio/README.md)
+# ➡️ Comece pelo [caso](./caso/README.md). Sozinho, siga para a [etapa 0](./trilha/00_comecar/README.md); em equipe, para o [Lab 1](./labs/1_dominio/README.md)

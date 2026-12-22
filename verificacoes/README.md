@@ -2,6 +2,11 @@
 
 > ⬅️ [README principal](../README.md)
 
+Quem faz sozinho usa também `make conferir e=N` (o passo a passo, em
+`verificacoes/trilha.py`) e `make conferir c=j1` (os chamados, em
+`verificacoes/motor_cenarios.py`). As duas conferem o que dá para conferir
+sem opinião: se a peça pedida está lá, ou se o defeito do chamado sumiu.
+
 Conferências automáticas simples, só com a biblioteca padrão do Python 3
 (sem rede, sem Docker, sem instalar nada).
 
