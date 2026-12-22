@@ -132,6 +132,8 @@ cd system_design_banco
 
 É a mesma pasta do botão **Instalar**, então a Jornada reconhece a cópia. Se ela já estiver aberta, recarregue a página.
 
+Já baixou em outra pasta e ainda não clicou em **Instalar**? Mova a pasta do curso para `~/jornada` e recarregue a página. Se já clicou, peça ajuda na Recepção da Liga antes de mover.
+
 (No Windows, no terminal do Ubuntu.)
 
 ### 2. Confira a máquina
