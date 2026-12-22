@@ -18,7 +18,7 @@ SIM   ?=
 SOLUCOES ?=
 
 .PHONY: ajuda verificar subir derruba limpar logs status conferir gabarito cenario dica cenarios \
-	equipe checar conferir-liga testar-docs testar-trilha testar-cenarios testar-sem-solucao testar-com-solucao guarda-apagar
+	equipe checar conferir-liga testar-docs testar-conferencias testar-trilha testar-cenarios testar-sem-solucao testar-com-solucao guarda-apagar
 
 ajuda:  ## mostra esta ajuda
 	@echo ""
@@ -89,6 +89,9 @@ conferir-liga: ## (opcional, com Docker) mostra o seu andamento na imagem da fam
 testar-docs: ## (quem mantém) comandos, links e caminhos citados nos textos
 	@$(PY) tests/conferir_docs.py
 
+testar-conferencias: ## (quem mantém) as conferências não aprovam o que não foi feito
+	@$(PY) tests/testar_conferencias.py
+
 testar-trilha: ## (quem mantém) nada passa só por subir; com s=PASTA, a solução passa
 	@$(PY) tests/testar_trilha.py "$(s)"
 
@@ -98,13 +101,13 @@ guarda-apagar:
 	  echo "Nada foi apagado. Rode só numa cópia de teste, com SIM=1 (make testar-sem-solucao SIM=1)."; \
 	  exit 1
 
-testar-sem-solucao: guarda-apagar checar testar-docs ## (quem mantém) a prova pública, sem soluções
+testar-sem-solucao: guarda-apagar checar testar-docs testar-conferencias ## (quem mantém) a prova pública, sem soluções
 	@rm -rf entregas/meu chamados .cenarios.json
 	@$(PY) verificacoes/autoteste.py
 	@$(PY) tests/testar_trilha.py
 	@$(PY) tests/testar_cenarios.py
 
-testar-com-solucao: guarda-apagar testar-docs ## (quem mantém) com SOLUCOES=PASTA, a prova completa
+testar-com-solucao: guarda-apagar testar-docs testar-conferencias ## (quem mantém) com SOLUCOES=PASTA, a prova completa
 	@if [ -z "$(SOLUCOES)" ]; then echo "Diga onde estão: make testar-com-solucao SOLUCOES=PASTA"; exit 2; fi
 	@rm -rf entregas/meu chamados .cenarios.json
 	@$(PY) tests/testar_trilha.py "$(SOLUCOES)"

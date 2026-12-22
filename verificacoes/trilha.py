@@ -145,6 +145,8 @@ def tecnologia_dita(tec):
 # ------------------------------------------------------------------ etapas
 TECNICAS = r"\b(insert|update|delete|select|api|endpoint|kafka|http|tabela|registro|banco de dados|fila|log|commit)\b"
 NOTAS_DA_LEGENDA = set("c%d" % n for n in range(3, 19))
+# o modelo do mapa traz as opções escritas antes do «(preencha)»: elas não são a resposta
+OPCOES_DE_TIPO = r"^\W*n[úu]cleo\s*/\s*suporte\s*/\s*gen[ée]ric[oa]\s*:?"
 
 
 def etapa0():
@@ -202,6 +204,7 @@ def etapa3():
     r.append((bool(blocos) and all(len(l) >= 9 and all(len(x) > 1 and cheia(x[1]) for x in l) for l in campos),
               "todo contexto com as 9 linhas da tabela preenchidas"))
     tipos = [next((x[1].lower() for x in l if len(x) > 1 and "subdom" in x[0].lower()), "") for l in campos]
+    tipos = [re.sub(OPCOES_DE_TIPO, "", x) for x in tipos]
     r.append((bool(tipos) and all(re.search(r"n[úu]cleo|suporte|gen[ée]ric", x) for x in tipos)
               and any(re.match(r"\W*n[úu]cleo", x) for x in tipos),
               "todo contexto classificado (núcleo, suporte ou genérico), com pelo menos um núcleo"))
