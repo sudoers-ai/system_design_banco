@@ -11,6 +11,7 @@ import contextlib
 import os
 import re
 import shutil
+import subprocess
 import sys
 import tempfile
 
@@ -118,9 +119,62 @@ def p3_por_segundo():
         nota(ok == esperado and "o máximo foi %d)" % maximo in texto, "p3: " + nome)
 
 
+# ------------------------------------------------------------------ chamados: o limite de tempo
+LACO_QUE_ENGOLE = """
+import time
+
+
+def montar_avisos(transferencia):
+    while True:
+        try:
+            time.sleep(0.01)
+        except Exception:
+            pass
+
+
+def confirmar_transferencia(transferencia, provedor, fila):
+    pass
+
+
+def despachar(fila, provedor, agora):
+    pass
+"""
+LACO_NO_TOPO = "while True:\n    pass\n"
+# roda à parte: se o limite não valer, o processo trava e é morto daqui
+COM_LIMITE_DE_1_S = """
+import sys
+sys.path.insert(0, sys.argv[1])
+import motor_cenarios as motor
+motor.TRABALHO, motor.LIMITE_SEGUNDOS = sys.argv[2], 1
+print(motor.rodar_conferencia("p3"))
+"""
+
+
+def limite_de_tempo():
+    if os.name != "posix":
+        print("  aprovado  limite de tempo: este sistema não tem o alarme (nada a provar)")
+        return
+    casos = (
+        (LACO_QUE_ENGOLE, "um laço com \"except Exception\" não engole o limite"),
+        (LACO_NO_TOPO, "um laço no topo do arquivo é avisado como laço sem fim"),
+    )
+    for codigo, nome in casos:
+        with tempfile.TemporaryDirectory() as pasta:
+            with open(os.path.join(pasta, "p3.py"), "w", encoding="utf-8") as f:
+                f.write(codigo)
+            try:
+                saida = subprocess.run(
+                    [sys.executable, "-c", COM_LIMITE_DE_1_S, os.path.join(RAIZ, "verificacoes"), pasta],
+                    capture_output=True, text=True, timeout=20).stdout
+            except subprocess.TimeoutExpired:
+                saida = "travou"
+        nota("procure um laço sem fim" in saida, "chamados: " + nome)
+
+
 def main():
     etapa3_tipos()
     p3_por_segundo()
+    limite_de_tempo()
     if falhas:
         print("\n%d item(ns) reprovado(s)." % len(falhas))
         return 1

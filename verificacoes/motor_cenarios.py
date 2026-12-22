@@ -201,8 +201,8 @@ def listar():
     return 0
 
 
-class Demorou(Exception):
-    pass
+class Demorou(BaseException):
+    """O limite de tempo. Não é Exception: o "except Exception" do arquivo não pode engolir."""
 
 
 def _estourou(sinal, quadro):
