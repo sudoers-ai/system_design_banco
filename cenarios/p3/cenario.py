@@ -87,13 +87,10 @@ def conferir(caminho):
                 except ConnectionError:
                     bem = False
                 total += 1
-        sincronas = provedor.chamadas
-        provedor.no_segundo(agora)
         try:
             despachar(fila, provedor, agora)
         except ConnectionError:
             pass
-        provedor.maximo = max(provedor.maximo, sincronas)
         if agora >= FIM_DOS_PEDIDOS and not fila.itens:
             zerou = agora
             break

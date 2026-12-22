@@ -17,6 +17,7 @@ import tempfile
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(RAIZ, "verificacoes"))
 from comum import TEMPLATES, ler  # noqa: E402
+import apoio  # noqa: E402
 import trilha  # noqa: E402
 
 falhas = []
@@ -76,8 +77,50 @@ def etapa3_tipos():
             nota(passou(trilha.etapa3(), "todo contexto classificado") == esperado, "etapa 3: " + nome)
 
 
+# ------------------------------------------------------------------ p3: o contrato de envios por segundo
+# Não resolve o chamado: só chama o provedor uma quantidade conhecida de vezes, para provar a contagem.
+CHAMA_O_PROVEDOR = """
+def montar_avisos(transferencia):
+    return []
+
+
+def enviar(provedor, quantos):
+    for _ in range(quantos):
+        try:
+            provedor.enviar({})
+        except ConnectionError:
+            return
+
+
+def confirmar_transferencia(transferencia, provedor, fila):
+    enviar(provedor, %d)
+    return {"situacao": "confirmada"}
+
+
+def despachar(fila, provedor, agora):
+    enviar(provedor, %d)
+"""
+
+
+def p3_por_segundo():
+    cenario = apoio.modulo(os.path.join(RAIZ, "cenarios", "p3", "cenario.py"))
+    casos = (
+        # 200 transferências por segundo: 2 envios em cada uma são 400, mais os do despachar
+        (2, 500, False, 900, "400 na confirmação e 500 no envio somam 900 no mesmo segundo"),
+        (0, 500, True, 500, "500 só no envio cabem no contrato"),
+    )
+    for na_confirmacao, no_envio, esperado, maximo, nome in casos:
+        with tempfile.TemporaryDirectory() as pasta:
+            meu = os.path.join(pasta, "p3.py")
+            with open(meu, "w", encoding="utf-8") as f:
+                f.write(CHAMA_O_PROVEDOR % (na_confirmacao, no_envio))
+            ok, texto = next(i for i in cenario.conferir(meu) if i[1].startswith("nunca mais de"))
+        nota(ok == esperado and "o máximo foi %d)" % maximo in texto, "p3: " + nome)
+
+
 def main():
     etapa3_tipos()
+    p3_por_segundo()
     if falhas:
         print("\n%d item(ns) reprovado(s)." % len(falhas))
         return 1
