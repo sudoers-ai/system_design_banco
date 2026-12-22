@@ -39,6 +39,12 @@ def etapa(n):
     return rodar(os.path.join("verificacoes", "trilha.py"), "conferir", str(n))
 
 
+def reprovou(resultado):
+    """A conferência rodou até o fim e disse "ainda não" (um erro do programa não conta)."""
+    codigo, saida = resultado
+    return codigo != 0 and "ainda não" in saida and "Traceback" not in saida
+
+
 def troca(rel, padrao, novo, vezes=1):
     p = os.path.join(ALUNO, rel)
     with open(p, encoding="utf-8") as f:
@@ -97,12 +103,11 @@ def main():
             shutil.copytree(ALUNO, os.path.join(guarda, "meu"))
         try:
             shutil.rmtree(ALUNO, ignore_errors=True)
-            nota(all(etapa(n)[0] != 0 for n in ETAPAS), "antes do make subir nenhuma etapa passa")
+            nota(all(reprovou(etapa(n)) for n in ETAPAS), "antes do make subir nenhuma etapa passa")
             subir()
             nota(etapa(0)[0] == 0, "etapa 0 (base): passa depois do make subir")
             for n in ETAPAS:
-                codigo, saida = etapa(n)
-                nota(codigo != 0 and "Traceback" not in saida, "etapa %d: não passa só por subir" % n)
+                nota(reprovou(etapa(n)), "etapa %d: não passa só por subir" % n)
             codigo, saida = rodar(os.path.join("verificacoes", "trilha.py"), "status")
             nota(codigo == 0 and "0 de 9 feitas" in saida, "status: 9 etapas contam, nenhuma feita")
             if projeto:
@@ -117,8 +122,7 @@ def main():
                     subir()
                     shutil.copytree(projeto, ALUNO, dirs_exist_ok=True)
                     estragar()
-                    codigo, saida = etapa(n)
-                    nota(codigo != 0 and "Traceback" not in saida, "etapa %d: %s não passa" % (n, nome))
+                    nota(reprovou(etapa(n)), "etapa %d: %s não passa" % (n, nome))
         finally:
             shutil.rmtree(ALUNO, ignore_errors=True)
             if tinha:
