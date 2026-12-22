@@ -1,0 +1,1 @@
+**Dica 3: como resolver.** 4 réplicas. Em `escolher`: separe as réplicas no ar, com atraso até 5 e carga abaixo da capacidade, e devolva a de menor carga; sem nenhuma, o primário se ainda tiver folga; senão, `None`.

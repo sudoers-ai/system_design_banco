@@ -1,5 +1,8 @@
 # 🎓 Banca final — System Design do Banco Sudoers
 
+> A banca é uma opção das turmas em equipe. Para quem faz sozinho, na Jornada,
+> ela não entra na conta: veja o [passo a passo](../README.md#-na-jornada-você-faz-sozinho).
+
 > ⬅️ Anterior: [Lab 2 — Arquitetura e decisões](../labs/2_arquitetura/README.md) · [README principal](../README.md) · Aula 6 · ⏱️ 180 min
 
 > **A pergunta da banca:** "A arquitetura da sua equipe é coerente, do

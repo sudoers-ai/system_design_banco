@@ -1,0 +1,1 @@
+**Dica 2: o que está errado.** A confirmação fala direto com o provedor em vez de usar a fila; o envio marca "enviado" antes de enviar, não tem limite e não olha a resposta; o texto leva CPF, saldo, conta e nome completo.

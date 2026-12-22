@@ -1,0 +1,22 @@
+<mxfile host="drawio" agent="system_design_banco">
+  <diagram id="p0" name="C4 Containers">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" page="1" pageWidth="1600" pageHeight="1000">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="titulo" value="&lt;b&gt;C4 — Containers (rascunho que voltou da revisão)&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;fontColor=#222222;" vertex="1" parent="1"><mxGeometry x="30" y="20" width="700" height="30" as="geometry"/></mxCell>
+        <mxCell id="app" value="&lt;b&gt;App Sudoers&lt;/b&gt;&lt;br&gt;[Container: app móvel]&lt;br&gt;&lt;br&gt;Transferência, saldo e extrato" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#438DD5;fontColor=#ffffff;strokeColor=#3C7FC0;fontSize=12;" vertex="1" parent="1"><mxGeometry x="120" y="120" width="230" height="110" as="geometry"/></mxCell>
+        <mxCell id="api" value="&lt;b&gt;API de transferências&lt;/b&gt;&lt;br&gt;[Container]&lt;br&gt;&lt;br&gt;Decide a transferência e responde pela chave" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#438DD5;fontColor=#ffffff;strokeColor=#3C7FC0;fontSize=12;" vertex="1" parent="1"><mxGeometry x="500" y="120" width="250" height="110" as="geometry"/></mxCell>
+        <mxCell id="enviador" value="&lt;b&gt;Enviador de avisos&lt;/b&gt;&lt;br&gt;[Container: processo em segundo plano]&lt;br&gt;&lt;br&gt;Envia os avisos pendentes" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#438DD5;fontColor=#ffffff;strokeColor=#3C7FC0;fontSize=12;" vertex="1" parent="1"><mxGeometry x="900" y="330" width="250" height="110" as="geometry"/></mxCell>
+        <mxCell id="banco" value="&lt;b&gt;Banco de dados financeiro&lt;/b&gt;&lt;br&gt;[Container: PostgreSQL]&lt;br&gt;&lt;br&gt;Contas, transferências, lançamentos e avisos pendentes&lt;br&gt;Dono: (preencha)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=14;fillColor=#438DD5;fontColor=#ffffff;strokeColor=#3C7FC0;fontSize=12;" vertex="1" parent="1"><mxGeometry x="500" y="500" width="260" height="160" as="geometry"/></mxCell>
+        <mxCell id="login" value="&lt;b&gt;Login Sudoers&lt;/b&gt;&lt;br&gt;[Sistema de software externo]&lt;br&gt;&lt;br&gt;Autentica o cliente" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#8C8496;fontColor=#ffffff;strokeColor=#736782;fontSize=12;" vertex="1" parent="1"><mxGeometry x="900" y="120" width="240" height="100" as="geometry"/></mxCell>
+        <mxCell id="provedor" value="&lt;b&gt;Provedor de notificações&lt;/b&gt;&lt;br&gt;[Sistema de software externo]&lt;br&gt;&lt;br&gt;Entrega push e e-mail" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#8C8496;fontColor=#ffffff;strokeColor=#736782;fontSize=12;" vertex="1" parent="1"><mxGeometry x="1280" y="330" width="250" height="100" as="geometry"/></mxCell>
+        <mxCell id="r1" value="Solicita transferência e consulta saldo&lt;br&gt;[HTTPS/JSON]" style="endArrow=blockThin;endFill=1;html=1;fontSize=11;strokeColor=#707070;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="app" target="api"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="r2" value="Grava a transferência" style="endArrow=blockThin;endFill=1;html=1;fontSize=11;strokeColor=#707070;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="api" target="banco"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="r3" value="" style="endArrow=blockThin;endFill=1;html=1;fontSize=11;strokeColor=#707070;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="enviador" target="banco"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="r4" value="Envia os avisos&lt;br&gt;[HTTP]" style="endArrow=blockThin;endFill=1;html=1;fontSize=11;strokeColor=#707070;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="enviador" target="provedor"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="r5" value="Valida o token do cliente&lt;br&gt;[protocolo]" style="endArrow=blockThin;endFill=1;html=1;fontSize=11;strokeColor=#707070;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="api" target="login"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

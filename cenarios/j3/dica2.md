@@ -1,0 +1,1 @@
+**Dica 2: o que está errado.** Doze notas estão com a cor errada; só "Bloquear conta" e "Conta bloqueada" já estão certas. Cuidado com "Saldo insuficiente": a regra que decide e o fato que aconteceu são notas diferentes.

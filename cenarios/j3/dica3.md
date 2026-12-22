@@ -1,0 +1,1 @@
+**Dica 3: como resolver.** Evento: "Transferência confirmada" e "Transferência recusada por saldo insuficiente". Comando: "Transferir". Ator: "Cliente" e "Analista". Regra: as duas frases com R4 e R7 e o "Sempre que". Resultado: "Saldo novo". Sistema externo: "Provedor" e "Cadastro". Dúvida: a pergunta.

@@ -1,0 +1,31 @@
+# Prova pública do curso (roda nos servidores gratuitos do GitHub).
+# O curso roda na máquina de quem estuda (python3 e make), sem Docker e sem
+# banco. testar-sem-solucao: nada passa sem ser feito. A prova com as soluções é
+# de quem mantém o curso, fora deste repositório.
+name: provas
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  na-maquina:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: testar sem solução (python3 da máquina)
+        run: make testar-sem-solucao
+
+  na-liga:
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/sudoers-ai/liga-base:2027.1
+      options: --user 1001:1001
+    steps:
+      - uses: actions/checkout@v4
+      - name: testar sem solução na imagem da Liga
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          make testar-sem-solucao

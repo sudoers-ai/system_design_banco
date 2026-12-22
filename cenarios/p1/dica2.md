@@ -1,0 +1,1 @@
+**Dica 2: o que está errado.** São três coisas: o app cria uma chave nova a cada tentativa, a API joga fora a chave do app e cria outra, e a memória de uma instância não vale para as outras (e ainda responde sem olhar o valor).

@@ -2,6 +2,11 @@
 
 > ⬅️ [README principal](../README.md)
 
+Quem faz sozinho usa também `make conferir e=N` (o passo a passo, em
+`verificacoes/trilha.py`) e `make conferir c=j1` (os chamados, em
+`verificacoes/motor_cenarios.py`). As duas conferem o que dá para conferir
+sem opinião: se a peça pedida está lá, ou se o defeito do chamado sumiu.
+
 Conferências automáticas simples, só com a biblioteca padrão do Python 3
 (sem rede, sem Docker, sem instalar nada).
 
@@ -32,6 +37,7 @@ Os sinais:
 | Comando | O que confere |
 |---|---|
 | `make checar` | **links e caminhos**: todo link relativo, toda âncora, todo caminho citado entre crases e todo `make` citado existem. **Templates**: o manifesto (`comum.py`) bate com a pasta `templates/`, todo template é citado por um roteiro e tem campos para preencher. **Diagramas**: todo `.drawio` abre e tem exportação ao lado. **Tempos**: as tabelas de tempo dos roteiros somam o total, batem com o ⏱️ de cada seção e com a distribuição do plano de aula; a banca tem 5 × (12 + 13) min; os cronogramas do instrutor vão de 0 a 180 min sem buracos |
+| `make testar-conferencias` | monta, numa pasta temporária, trabalhos feitos para enganar `make conferir` (o texto do modelo como resposta, linhas de tabela fora do formato, laço sem fim, envios acima do contrato) e confere que nenhum passa |
 | `python3 verificacoes/autoteste.py` | numa cópia temporária do repositório: roda os blocos `<!-- rodar: shell -->` dos roteiros na ordem (como um aluno), confere que uma equipe recém-criada tem só avisos (⚠️), preenche a equipe de teste e confere que ela passa sem nenhum aviso |
 
 ## Arquivos

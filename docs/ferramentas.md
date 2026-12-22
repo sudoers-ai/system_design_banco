@@ -175,6 +175,13 @@ de `python3`):
 | `make verificar` | `python3 scripts/verificar.py` |
 | `make equipe nome=equipe-1` | `python3 scripts/nova_equipe.py equipe-1` |
 | `make conferir nome=equipe-1 lab=1` | `python3 verificacoes/conferir_entrega.py entregas/equipe-1 --lab 1` |
+| `make subir` | `python3 scripts/nova_equipe.py meu` |
+| `make conferir e=1` | `python3 verificacoes/trilha.py conferir 1` |
+| `make status` | `python3 verificacoes/trilha.py status` |
+| `make cenario c=j1` | `python3 verificacoes/motor_cenarios.py abrir j1` |
+| `make dica c=j1` | `python3 verificacoes/motor_cenarios.py dica j1` |
+| `make conferir c=j1` | `python3 verificacoes/motor_cenarios.py conferir j1` |
+| `make cenarios` | `python3 verificacoes/motor_cenarios.py listar` |
 | `make checar` | `python3 verificacoes/checar_repositorio.py` |
 
 ## Computador e rede da empresa

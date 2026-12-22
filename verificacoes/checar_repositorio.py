@@ -64,6 +64,8 @@ def checar_links(r):
                 continue
             if trecho.startswith("entregas/") and trecho.count("/") > 1:
                 continue  # caminho dentro da pasta de uma equipe, criada na aula
+            if trecho.rstrip("/") == "entregas/meu":
+                continue  # a pasta de quem faz sozinho, criada pelo make subir
             if trecho in DESTINOS_NA_EQUIPE:
                 continue  # caminho relativo à pasta da equipe (ex.: banca/apresentacao.md)
             n_caminhos += 1
@@ -118,6 +120,8 @@ def checar_diagramas(r):
     r.titulo("Diagramas")
     total = 0
     for d in arquivos(".drawio"):
+        if d.split(os.sep)[0] == "cenarios":
+            continue  # o diagrama de um chamado é o problema a consertar, não um template
         total += 1
         try:
             paginas = abrir_drawio(d)

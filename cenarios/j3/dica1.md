@@ -1,0 +1,1 @@
+**Dica 1: onde olhar.** Leia cada nota como uma frase: já aconteceu (evento)? é uma ordem (comando)? é uma pessoa (ator)? é um "sempre que" ou um "só" (regra)? é algo que se vê (resultado)? está fora do produto (sistema externo)? é uma pergunta (dúvida)?

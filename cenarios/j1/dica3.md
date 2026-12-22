@@ -1,0 +1,1 @@
+**Dica 3: como resolver.** Na API, escreva `[Container: API REST]`. Nas setas para o banco, algo como `Grava a transferência [SQL sobre TLS]` e `Lê e marca os avisos pendentes [SQL sobre TLS]`. Para o provedor e o Login Sudoers, `[HTTPS]`. No banco, `Dono: API de transferências`.

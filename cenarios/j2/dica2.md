@@ -1,0 +1,1 @@
+**Dica 2: o que está errado.** O pico usa o multiplicador errado, as consultas partem da média, os avisos e o espaço esquecem que são dois por transferência, os dois percentuais de disponibilidade estão trocados por outros, o 10× soma dez em vez de multiplicar, e as duas últimas linhas ficaram sem conta.

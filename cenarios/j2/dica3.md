@@ -1,0 +1,1 @@
+**Dica 3: como resolver.** Pico = média × PICO_EM_RELACAO_A_MEDIA; consultas = pico × 20; avisos = pico × 2; espaço × LANCAMENTOS_POR_TRANSFERENCIA; disponibilidade 0.999 e 0.9995; avisos 10× = avisos × 10; o provedor não aguenta o 10×; parados = (avisos 10× − limite) × 3600.
